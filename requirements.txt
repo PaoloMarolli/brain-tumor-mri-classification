@@ -7,6 +7,7 @@ matplotlib>=3.7.0
 Pillow>=10.0.0
 opencv-python>=4.8.0
 jupyter>=1.0.0
+kagglehub>=0.3.0
 
-# Optional (used inside the Colab notebook for live d2l.Animator training plots):
+# Optional (used inside the notebook for live d2l.Animator training plots):
 # d2l==1.0.0a1.post0

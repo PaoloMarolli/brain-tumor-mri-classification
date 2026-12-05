@@ -6,20 +6,19 @@
 
 ## Dataset
 
-- **Kaggle:** [Brain Tumor Classification (MRI)](https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri)
-- **Google Drive:** [`archive_MRI.zip` in Progetto Deep Learning](https://drive.google.com/drive/folders/1dHaYljuDjCdI50VGcaHIfye_jtwQHEeB)
+Downloaded automatically from [Kaggle](https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri) via `kagglehub` (no API key required).
 
 ## Structure
 
-- `notebooks/Brain_Tumor_MRI_Classification.ipynb` — standalone Colab notebook with saved outputs
+- `notebooks/Brain_Tumor_MRI_Classification.ipynb` — standalone notebook with saved outputs
 - `src/` — modular PyTorch code (`preprocessing.py`, `models.py`, `engine.py`, `train.py`)
 
 ## Usage
 
-**Colab:** Open `notebooks/Brain_Tumor_MRI_Classification.ipynb` and add a shortcut to the shared Drive folder in `My Drive` named `Progetto Deep Learning`.
+**Notebook:** Open `notebooks/Brain_Tumor_MRI_Classification.ipynb` directly in VS Code or JupyterLab and run all cells.
 
 **CLI:**
 ```bash
 pip install -r requirements.txt
-python -m src.train --data-dir dataset_mri/archive_MRI --dedup
+python -m src.train --dedup
 ```

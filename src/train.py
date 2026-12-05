@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 
 import torch
 
@@ -15,6 +16,20 @@ from .preprocessing import (
     remove_duplicates,
 )
 
+KAGGLE_DATASET = "sartajbhuvaji/brain-tumor-classification-mri"
+
+
+def _download_from_kaggle(dest_dir: str = "data/dataset_mri") -> str:
+    import kagglehub
+
+    raw_download = kagglehub.dataset_download(KAGGLE_DATASET)
+    nested = os.path.join(raw_download, "archive_MRI")
+    src_mri = nested if os.path.isdir(nested) else raw_download
+    if os.path.exists(dest_dir):
+        shutil.rmtree(dest_dir)
+    shutil.copytree(src_mri, dest_dir)
+    return dest_dir
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -23,13 +38,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--data-dir",
         type=str,
-        required=True,
-        help="Path to raw extracted archive_MRI folder (containing Training/ and Testing/).",
+        default=None,
+        help="Path to raw MRI dataset folder (Training/ and Testing/). Downloads from Kaggle if omitted.",
     )
     parser.add_argument(
         "--cleaned-dir",
         type=str,
-        default="mri_cleaned",
+        default="data/mri_cleaned",
         help="Directory to store cleaned 224x224 MRI images.",
     )
     parser.add_argument(
@@ -66,13 +81,15 @@ def main() -> None:
     args = parse_args()
     os.makedirs(args.output_dir, exist_ok=True)
 
+    data_dir = args.data_dir or _download_from_kaggle()
+
     if args.dedup:
-        removed, remaining = remove_duplicates(args.data_dir)
+        removed, remaining = remove_duplicates(data_dir)
         print(f"Deduplication complete: removed {removed}, remaining {remaining} scans.")
 
     if not os.path.isdir(args.cleaned_dir) or not os.listdir(args.cleaned_dir):
-        print(f"Cleaning raw scans from {args.data_dir} -> {args.cleaned_dir}...")
-        clean_dataset_to_disk(args.data_dir, args.cleaned_dir)
+        print(f"Cleaning raw scans from {data_dir} -> {args.cleaned_dir}...")
+        clean_dataset_to_disk(data_dir, args.cleaned_dir)
 
     train_loader, val_loader, test_loader, class_weights, class_names = create_dataloaders(
         cleaned_dir=args.cleaned_dir,
