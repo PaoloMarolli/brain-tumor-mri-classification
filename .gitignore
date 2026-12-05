@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# Environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets & local artifacts
+data/
+dataset_mri/
+mri_cleaned/
+outputs/
+*.zip
+*.pt
+*.pth
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
